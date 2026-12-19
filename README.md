@@ -1,6 +1,8 @@
 # spring-error-observability
 
-Micrometer + OpenTelemetry bridge for standardized error observability in Spring applications.
+Micrometer + OpenTelemetry bridge for standardized error observability in Spring Boot applications, part of [Spring Error Suite](https://github.com/Damianp99/spring-error-suite).
+
+> **Multi-module suite:** Active development, Spring Boot 3.5.16 alignment, CI, and the runnable end-to-end demo live in [Damianp99/spring-error-suite](https://github.com/Damianp99/spring-error-suite).
 
 ## What it provides
 
@@ -38,9 +40,19 @@ error-observability:
   include-retryable: true
 ```
 
-## Base roadmap
+## Local installation
 
-1. Add MVC/WebFlux interceptor adapters to auto-publish handled exceptions.
-2. Add direct bridge module for `spring-rest-error-handler` payloads.
-3. Add richer cardinality guards and tag sanitization policies.
-4. Add OpenTelemetry semantic-convention presets.
+Artifacts are not yet published to Maven Central. To build and install the full suite locally:
+
+```bash
+git clone https://github.com/Damianp99/spring-error-suite.git
+cd spring-error-suite
+./mvnw -B -Dgpg.skip=true install
+```
+
+## Related modules in Spring Error Suite
+
+- [spring-error-suite](https://github.com/Damianp99/spring-error-suite) — multi-module reactor (Spring Boot 3.5.16, Java 21, CI)
+- [spring-error-catalog](https://github.com/Damianp99/spring-error-catalog) — centralized error catalog
+- `spring-rest-error-handler` — RFC 9457 `ProblemDetail` REST exception handler (in `spring-error-suite`)
+- `spring-error-demo` — runnable Spring Boot demo with Actuator metrics (in `spring-error-suite`)
